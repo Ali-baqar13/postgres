@@ -7,7 +7,11 @@ public class TransactionSpecification {
 
         public static Specification<Transaction> hasAccountId(Long accountId) {
 
-            return (root, query, cb) ->
-                cb.equal(root.get("accountId"), accountId);
+                return (root, query, cb) -> cb.equal(root.get("accountId"), accountId);
+        };
+
+        public static Specification<Transaction> statusEquals(String status) {
+                return (root, query, cb) -> cb.equal(root.get("status"), status);
         }
+
 }
